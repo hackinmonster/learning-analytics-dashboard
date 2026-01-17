@@ -1,0 +1,48 @@
+# Learning Analytics System Configuration
+
+data:
+  input_path: "data/PJ Data (Actions).csv"
+  output_dir: "output"
+  cache_dir: "cache"
+
+models:
+  bkt:
+    # BKT parameters
+    l0_prior: 0.5  # Initial probability of knowing
+    t_prior: 0.3   # Probability of learning
+    g_prior: 0.2   # Probability of guessing correctly
+    s_prior: 0.1   # Probability of slipping
+    convergence_threshold: 0.000001  # 1e-6
+    max_iterations: 100
+    per_student_skill: true  # Use per-student-skill variant
+  
+  pj:
+    enabled: true
+    convergence_threshold: 0.000001  # 1e-6
+    max_iterations: 100
+
+features:
+  sequence_window: 10  # Window size for sequence features
+  time_bins: 24  # Hours for session boundary detection
+  min_attempts_per_skill: 3  # Minimum attempts to include skill
+
+evaluation:
+  calibration_bins: 10
+  cv_folds: 5
+  test_size: 0.2
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
+  workers: 1
+
+dashboard:
+  host: "0.0.0.0"
+  port: 8501
+
+spark:
+  app_name: "learning_analytics"
+  master: "local[*]"
+  driver_memory: "2g"
+  executor_memory: "2g"
